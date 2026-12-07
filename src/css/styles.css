@@ -1007,3 +1007,7 @@ body.is-locked { overflow: hidden; }
 .map-wrap__fallback { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; text-align: center; color: var(--ink); }
 .map-wrap__fallback svg { width: 32px; height: 32px; color: var(--sand-700); }
 .map-wrap__fallback span { color: var(--sand-800); text-decoration: underline; text-underline-offset: 3px; font-size: .9rem; }
+.search input::-webkit-search-cancel-button, .search input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+.landing-form { position: sticky; top: calc(var(--header-h) + 24px); scroll-margin-top: calc(var(--header-h) + 16px); }
+/* on small screens the form comes first — it is the point of the page */
+@media (max-width: 900px) { .landing-form { position: static; order: -1; } }

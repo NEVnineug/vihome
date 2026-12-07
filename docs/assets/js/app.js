@@ -284,7 +284,7 @@
     const data = Object.fromEntries(new FormData(form).entries());
     data.form = form.dataset.lead;
     if (form.dataset.product) data.product = JSON.parse(form.dataset.product);
-    if (form.dataset.lead === 'order') data.cart = cart.get();
+    if (form.dataset.lead === 'order' || (form.dataset.lead === 'quick' && !form.dataset.product)) data.cart = cart.get(); // one-click from the cart sends the whole cart
     try {
       await sendLead(data);
       const isOrder = form.dataset.lead === 'order';
@@ -324,7 +324,7 @@
     if (!modal) return;
     const m = MODALS[type] || MODALS.callback;
     lastFocus = doc.activeElement;
-    const prod = product ? `<div class="modal__product"><img src="${BASE}${esc(product.img)}" alt="" width="72" height="54"><div><b>${esc(product.name)}</b><span>${product.price ? 'від ' + fmt(product.price) + ' грн' : ''}${product.opts ? ' · ' + esc(Object.values(product.opts).join(', ')) : ''}</span></div></div>` : '';
+    const prod = product ? `<div class="modal__product"><img src="${BASE}${esc(product.img)}" alt="" width="72" height="54"><div><b>${esc(product.name)}</b><span>${product.price ? 'від ' + fmt(product.price) + ' грн' : ''}${product.opts ? ' · ' + esc(Object.entries(product.opts).map(([k, v]) => /тканин/i.test(k) ? 'тканина кат. ' + v : v).join(', ')) : ''}</span></div></div>` : '';
     $('.modal__content', modal).innerHTML = `
       <div data-form-wrap>
         <form class="form" data-lead="${type}" ${product ? `data-product='${esc(JSON.stringify(product))}'` : ''} novalidate>
@@ -344,7 +344,7 @@
   const closeModal = () => { if (!modal || !modal.classList.contains('is-open')) return; modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true'); lock(false); lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true }); };
   doc.addEventListener('click', e => {
     const o = e.target.closest('[data-modal]');
-    if (o) { e.preventDefault(); const p = o.dataset.product ? JSON.parse(o.dataset.product) : (o.dataset.productFrom ? window.__PRODUCT_CURRENT && window.__PRODUCT_CURRENT() : null); $$('.drawer.is-open').forEach(closeDrawer); openModal(o.dataset.modal, p); return; }
+    if (o) { e.preventDefault(); const p = o.dataset.product ? JSON.parse(o.dataset.product) : ('productFrom' in o.dataset && window.__PRODUCT_CURRENT ? window.__PRODUCT_CURRENT() : null); $$('.drawer.is-open').forEach(closeDrawer); openModal(o.dataset.modal, p); return; }
     if (e.target.closest('[data-modal-close]')) closeModal();
   });
   doc.addEventListener('keydown', e => {

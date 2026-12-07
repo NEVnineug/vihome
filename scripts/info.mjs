@@ -193,7 +193,7 @@ export function infoPages({ B, data, site }) {
         </section>
         <div class="card-plain" style="background:var(--sand-100);border-color:var(--sand-200)"><p class="lead" style="color:var(--ink)">Протягом <b>3-х робочих днів</b> підготуємо для вас пропозицію: кілька варіантів виконання, опис матеріалів, терміни виготовлення та вартість.</p></div>
       </div>
-      <div style="position:sticky;top:calc(var(--header-h) + 24px)" data-form-wrap>
+      <div class="landing-form" id="rozrakhunok" data-form-wrap>
         <form class="form card-plain" data-lead="custom" novalidate style="box-shadow:var(--shadow)">
           <h2 class="form__title">Отримати розрахунок</h2>
           <p class="form__sub">Опишіть ідею — фото чи ескіз зможете надіслати в месенджер або на ${SITE.email}.</p>
