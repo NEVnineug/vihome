@@ -1,0 +1,16 @@
+{
+  "name": "vihome-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Редизайн сайту VIHOME — статичний генератор без залежностей",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "python3 -m http.server 8080 --directory docs",
+    "start": "npm run build && npm run serve",
+    "data": "python3 scripts/prepare_data.py"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

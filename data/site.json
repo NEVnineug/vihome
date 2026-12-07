@@ -1,0 +1,39 @@
+{
+  "leadEndpoint": "",
+  "deployBase": "/vihome/",
+  "hero": {
+    "img": "img/hero.webp",
+    "alt": "Диван Маямі від VIHOME у світлому інтер’єрі вітальні",
+    "productId": "13175"
+  },
+  "custom": {
+    "img": "img/custom.webp",
+    "alt": "Зелений велюровий диван Бродвей у вітальні"
+  },
+  "about": {
+    "img": "img/about.webp",
+    "alt": "Диван Cavo 3 теракотового кольору в інтер’єрі"
+  },
+  "b2b": {
+    "img": "img/b2b.webp",
+    "alt": "Світлий кутовий диван Blanco в інтер’єрі з кухнею-їдальнею"
+  },
+  "catTiles": {
+    "dyvany": "img/tiles/dyvany.webp",
+    "lizhka": "img/tiles/lizhka.webp",
+    "komplekty": "img/tiles/komplekty.webp",
+    "stoly": "img/tiles/stoly.webp",
+    "stiltsi": "img/tiles/stiltsi.webp",
+    "matracy": "img/tiles/matracy.webp",
+    "horeca": "img/tiles/horeca.webp"
+  },
+  "catImages": {
+    "dyvany": "13230",
+    "lizhka": "20101",
+    "g100922635-obedennye-komplekty-dereva": "4682",
+    "g82869109-stoly": "20446",
+    "g82869163-stulya-kresla": "22089",
+    "g96767922-matracy": "8338",
+    "mebli-dlia-kafe": "4633"
+  }
+}
