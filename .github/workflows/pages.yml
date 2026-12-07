@@ -1,9 +1,9 @@
 name: Deploy site to GitHub Pages
 
+# Manual alternative to "Deploy from a branch → /docs".
+# Needs Settings → Pages → Source: GitHub Actions, and this branch allowed
+# in Settings → Environments → github-pages → Deployment branches.
 on:
-  push:
-    branches: [claude/exciting-rubin-tkh628]
-    paths: ['docs/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
