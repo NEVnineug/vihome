@@ -40,10 +40,10 @@
   <url><loc>https://vihome.com.ua/rozprodazh/</loc><priority>0.8</priority></url>
   <url><loc>https://vihome.com.ua/tkanyny/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/stil-easy-dlia-kafe-ta-restoraniv-vihome/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/stil-kolo-vihome-12580/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/stil-kolo-vihome/12580/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/stil-loft-kvadratnyi-60kh60-yasen/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/stil-loft-kruhlyi-vihome-12655/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/stil-simple-vihome-12667/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/stil-loft-kruhlyi-vihome/12655/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/stil-simple-vihome/12667/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/stil-elio-base-yasen-60-sm/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/stil-nero-base-yasen-60-sm/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/stil-plius-base-yasen-60-sm/</loc><priority>0.6</priority></url>
@@ -200,7 +200,7 @@
   <url><loc>https://vihome.com.ua/dyvan-loft-n1-100-sm-chornyi-flizelin/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/dyvan-loft-k4-100-sm-chornyi-flizelin/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/dyvan-mist-100-sm-chornyi-flizelin/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/dyvan-milan-19075/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/dyvan-milan/19075/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/dyvan-amster-100-sm/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/dyvan-loft-k3-100-sm-chornyi-flizelin/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/dyvan-sanset/</loc><priority>0.6</priority></url>
@@ -340,7 +340,7 @@
   <url><loc>https://vihome.com.ua/stil-basso-110-sm-yasen-naturalnyi-kolir/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/zhurnalnyi-stil-dub-z-epoksydnoiu-smoloiu/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/stil-velar-180kh90-sm-yasen/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/dereviani-obidni-stoly-z-duba-29673/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/dereviani-obidni-stoly-z-duba/29673/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/stil-lago-160x90-sm-yasen/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/stil-miso-160x90-sm-yasen/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/stil-markiz-marko/</loc><priority>0.6</priority></url>
@@ -487,7 +487,7 @@
   <url><loc>https://vihome.com.ua/stilets-mia/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/stilets-loft-tkanyna-donna-27/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/stilets-loft-tkanyna-london-18/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/stilets-mone-17775/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/stilets-mone/17775/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/stilets-roses/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/stilets-03-max/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/stilets-orto-max/</loc><priority>0.6</priority></url>
@@ -540,7 +540,7 @@
   <url><loc>https://vihome.com.ua/dyvan-brodvei-300kh108-sm-pocket-spring-1-tkanyna-sutsilna-spynka/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/kutovyi-dyvan-soft-280kh160-sm-pocket-spring-tkanyna-1/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/dyvan-maiami-240kh108-sm-tkanyna-1-pocket-spring-spynka-sutsilna/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/https-vihome.com.ua-dyvan-soft-250kh108-sm-pocket-spring-sutsilna-tkanyna-1/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/https/vihome.com.ua/dyvan-soft-250kh108-sm-pocket-spring-sutsilna-tkanyna-1/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/kutovyi-dyvan-brodvei-300kh170-sm-bonnel-k.t.-2-paris-14/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/kutovyi-dyvan-brodvei-280kh170-sm-pocket-spring-1-tkanyna/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/dyvan-brodvei-250kh108-sm-pocket-spring-1-tkanyna-sutsilna-spynka/</loc><priority>0.6</priority></url>
@@ -574,9 +574,9 @@
   <url><loc>https://vihome.com.ua/kvadratna-podushka/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/kvadratna-podushka-40kh40-sm-tkanyna-1/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/kvadratna-zaokruhlena-podushka-z-kantom-40kh40-sm-tkanyna-1/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/podushky-27281/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/podushky/27281/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/kvadratna-podushka-soft-40kh40-sm-tkanyna-1/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/podushky-27301/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/podushky/27301/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/stolyk-do-dyvanu-halo/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/stolyk-do-dyvanu-slide/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/stolyk-do-dyvanu-drop/</loc><priority>0.6</priority></url>
@@ -604,7 +604,7 @@
   <url><loc>https://vihome.com.ua/dyvan-mono-2-220kh105-sm-k.t.-1-uttario-velvet-2967/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/dyvan-modero-siryi/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/dyvan-pure-270kh108-sm-tkanyna-1-pruzhynnyi-blok-pocket-spring-spynka-dyvanu-sutsilna/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/https-vihome.com.ua-dyvan-soft-3-300kh108-sm-pocket-spring-sutsilna-tkanyna-1/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/https/vihome.com.ua/dyvan-soft-3-300kh108-sm-pocket-spring-sutsilna-tkanyna-1/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/kutovyi-dyvan-brodvei-mini-240kh160-sm-tkanyna-1-pocket-spring/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/kutovyi-dyvan-mishel-280kh160-sm-pocket-spring-tkanyna-1/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/kutovyi-dyvan-mishel-2-300kh160-sm-pocket-spring-tkanyna-1/</loc><priority>0.6</priority></url>
@@ -684,16 +684,16 @@
   <url><loc>https://vihome.com.ua/prylizhkova-tumba-rene-1/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/prylizhkova-tumba-boule-1/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/prylizhkovyi-stolyk-forma/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-evolution-fantasy-duo-fentezi-duo-90kh190-sm/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-evolution-relax-duo-relaks-duo-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-evolution-fantasy-duo/fentezi-duo-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-evolution-relax-duo/relaks-duo-90kh190-sm/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/matrats-shans-prestyzh-90kh190-sm/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/matrats-big-roll-takego/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/matrats-ortopedychnyi-denim-dandy-dendi-90kh190-sm-emm/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/matrats-ortopedychnyi-denim-bermuda-bermuda-90kh190-sm/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/matrats-ortopedychnyi-denim-capri-kapri-90kh190-sm/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-artist-pikasso-pikasso-90kh190-sm/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-artist-hilma-khilma-90kh190-sm/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-ortopedychnyi-sleepfly-comby-new-kombi-niu-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-artist-pikasso/pikasso-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-artist-hilma/khilma-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-ortopedychnyi-sleepfly-comby-new/kombi-niu-90kh190-sm/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/matrats-ortopedychnyi-sleepfly-optima-optima/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/matrats-sun-san-matroluxe/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/matrats-gold-hold-matroluxe/</loc><priority>0.6</priority></url>
@@ -702,26 +702,26 @@
   <url><loc>https://vihome.com.ua/matrats-like-laik-matroluxe/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/matrats-four-red-carmin-karmin-matroluxe/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/matrats-asti/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-evolution-ambition-ambishn-90kh190-sm/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-ortopedychnyi-denim-original-oridzhynal-90kh190-sm/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-ortopedychnyi-sleepfly-daily-2in1-deili-2v1-90kh190-sm/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-ortopedychnyi-lotos-asana-asana-90kh190-sm/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-ortopedychnyi-lotos-aura-aura-90kh190-sm/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-ortopedychnyi-lotos-amulet-amulet-90kh190-sm/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-ortopedychnyi-lotos-veda-veda-90kh190-sm/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-ortopedychnyi-lotos-guru-huru-90kh190-sm/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-ortopedychnyi-lotos-eterno-eterno-90kh190-sm/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-evolution-advance-edvens-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-evolution-ambition/ambishn-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-ortopedychnyi-denim-original/oridzhynal-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-ortopedychnyi-sleepfly-daily-2in1/deili-2v1-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-ortopedychnyi-lotos-asana/asana-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-ortopedychnyi-lotos-aura/aura-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-ortopedychnyi-lotos-amulet/amulet-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-ortopedychnyi-lotos-veda/veda-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-ortopedychnyi-lotos-guru/huru-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-ortopedychnyi-lotos-eterno/eterno-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-evolution-advance/edvens-90kh190-sm/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/matrats-shans-kokos-90kh190-sm/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-takego-relax-roll-relaks-rol-90kh190-sm/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-takego-multi-roll-multi-rol-90kh190-sm/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-sleepfly-organic-delta-delta-90kh190-sm/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-sleepfly-organic-epsilon-epsilon-90kh190-sm/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-sleepfly-organic-omega-omeha-90kh190-sm/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-sleepfly-organic-verso-verso-90kh190-sm/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-sleepfly-mini-flex-mini-fleks-mini-90kh190-sm/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-sleepfly-mini-flex-kokos-fleks-kokos-90kh190-sm/</loc><priority>0.6</priority></url>
-  <url><loc>https://vihome.com.ua/matrats-sleepfly-mini-flex-2in1-kokos-fleks-2v1-kokos-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-takego-relax-roll/relaks-rol-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-takego-multi-roll/multi-rol-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-sleepfly-organic-delta/delta-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-sleepfly-organic-epsilon/epsilon-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-sleepfly-organic-omega/omeha-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-sleepfly-organic-verso/verso-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-sleepfly-mini-flex-mini/fleks-mini-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-sleepfly-mini-flex-kokos/fleks-kokos-90kh190-sm/</loc><priority>0.6</priority></url>
+  <url><loc>https://vihome.com.ua/matrats-sleepfly-mini-flex-2in1-kokos/fleks-2v1-kokos-90kh190-sm/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/matrats-belsonno-tesoro-tesoro/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/minimatrats-sweets-tart-tart/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/matrats-geometry-dzheometri/</loc><priority>0.6</priority></url>
@@ -756,5 +756,4 @@
   <url><loc>https://vihome.com.ua/spivpratsia/</loc><priority>0.6</priority></url>
   <url><loc>https://vihome.com.ua/dohovir-publichnoi-oferty/</loc><priority>0.2</priority></url>
   <url><loc>https://vihome.com.ua/polityka-konfidentsiinosti/</loc><priority>0.2</priority></url>
-  <url><loc>https://vihome.com.ua/checkout/</loc><priority>0.1</priority></url>
 </urlset>

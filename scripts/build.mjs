@@ -54,7 +54,13 @@ const write = (rel, html) => {
   writeFileSync(file, html);
 };
 const sitemap = [];
-const emit = (slug, html, prio = 0.6) => { write(slug ? `${slug}/index.html` : 'index.html', html); sitemap.push([slug, prio]); };
+// the sitemap lists each page's canonical URL; noindex pages are left out
+const emit = (slug, html, prio = 0.6) => {
+  write(slug ? `${slug}/index.html` : 'index.html', html);
+  if (/<meta name="robots" content="noindex/.test(html)) return;
+  const canon = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
+  sitemap.push([canon, prio]);
+};
 const B1 = '../';
 
 const parts = price => price >= 500 ? `<div class="parts">
@@ -606,7 +612,7 @@ write('404.html', page({ B: DB, ctx: { ...ctx }, title: 'Сторінку не �
 
 // search index, sitemap, robots
 writeFileSync(path.join(OUT, 'assets', 'search.json'), JSON.stringify([...products, ...fabrics].map(p => ({ n: p.name, u: p.slug, i: 'assets/' + p.img, p: p.price, c: (catBy[p.primary] || {}).name || '' }))));
-writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map(([s, pr]) => `  <url><loc>${SITE.origin}/${s ? s + '/' : ''}</loc><priority>${pr}</priority></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map(([u, pr]) => `  <url><loc>${u}</loc><priority>${pr}</priority></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /checkout/\n\nSitemap: ${SITE.origin}/sitemap.xml\n`);
 writeFileSync(path.join(OUT, '.nojekyll'), '');
 console.log(`Built ${sitemap.length} pages (${products.length} products, ${fabrics.length} fabrics) → docs/`);
