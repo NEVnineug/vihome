@@ -263,7 +263,8 @@ em.mark { font-style: normal; color: var(--sand-700); }
   .menu-toggle { display: inline-grid; }
   .header__in { gap: 8px; }
   .logo { width: 112px; margin-right: auto; }
-  .phone-dd__btn span, .phone-dd__btn .i-chev { display: none; }
+  .phone-dd__btn .i-chev { display: none; }
+  .phone-dd__btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .phone-dd__btn { padding: 0; width: 44px; height: 44px; justify-content: center; }
   .phone-dd__btn .i-phone { display: block !important; width: 22px; height: 22px; }
 }
@@ -998,3 +999,11 @@ body.is-locked { overflow: hidden; }
 .checkout-empty__cats a:hover { color: var(--sand-800); padding-left: 10px; }
 .checkout.is-done { grid-template-columns: 1fr; max-width: 760px; }
 @media (max-width: 900px) { .checkout-empty { grid-template-columns: 1fr; } }
+
+.info-page { padding-bottom: clamp(56px, 7vw, 112px); }
+/* the map tile shows the address underneath until (or if not) Google Maps loads */
+.map-wrap { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: var(--tile); }
+.map-wrap .map { position: relative; display: block; background: transparent; }
+.map-wrap__fallback { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; text-align: center; color: var(--ink); }
+.map-wrap__fallback svg { width: 32px; height: 32px; color: var(--sand-700); }
+.map-wrap__fallback span { color: var(--sand-800); text-decoration: underline; text-underline-offset: 3px; font-size: .9rem; }

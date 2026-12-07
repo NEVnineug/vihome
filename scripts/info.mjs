@@ -11,7 +11,7 @@ const shell = (B, { slug, eyebrow, h1, lead, content, aside = true, crumbParent 
   const items = [['Головна', ''], ...(crumbParent && slug !== 'pokuptsiu' ? [['Покупцям', 'pokuptsiu/']] : []), [name, slug + '/']];
   return {
     crumbs: items,
-    body: `<div class="container">
+    body: `<div class="container info-page">
   ${crumbs(B, items)}
   <header class="info-hero"><div class="info-hero__in"><div><span class="eyebrow">${eyebrow}</span><h1 class="h1 mt-2">${h1}</h1></div>${lead ? `<p class="lead">${lead}</p>` : ''}</div></header>
   ${aside ? `<div class="info-layout"><nav class="side-nav" aria-label="Розділ «Покупцям»"><h2>Покупцям</h2>${INFO_NAV.map(([u, t]) => `<a href="${B}${u}/"${u === slug ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav><div class="stack-lg">${content}</div></div>` : content}
@@ -79,7 +79,10 @@ export function infoPages({ B, data, site }) {
       <div class="contact-card">${i('chat')}<h2>Месенджери та пошта</h2><div class="flex"><a class="btn btn--viber" href="${SITE.viber}">${i('viber')}Viber</a><a class="btn btn--tg" href="${SITE.telegram}" target="_blank" rel="noopener">${i('telegram')}Telegram</a></div><a class="big mt-1" href="mailto:${SITE.email}">${SITE.email}</a></div>
       <div class="contact-card">${i('pin')}<h2>Адреса та графік</h2><p class="big">${SITE.address}</p><p>${SITE.hours.map(h => `<b style="color:var(--ink)">${h[0]}:</b> ${h[1]}`).join('<br>')}</p><p class="muted" style="font-size:.85rem">Самовивіз — адресу узгоджуйте з менеджером.</p></div>
     </div>
-    <iframe class="map mt-4" src="${map}" title="Мапа проїзду: ${esc(SITE.address)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="map-wrap mt-4">
+      <a class="map-wrap__fallback" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent('Тячів, вулиця Залізнична 2')}" target="_blank" rel="noopener">${i('pin')}<b>${esc(SITE.address)}</b><span>Відкрити в Google Maps</span></a>
+      <iframe class="map" src="${map}" title="Мапа проїзду: ${esc(SITE.address)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
     <div class="socials mt-3" style="justify-content:flex-start">${SITE.socials.map(([k, u, t]) => `<a href="${u}" ${u.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} aria-label="${t}" style="color:var(--ink);border-color:var(--line-strong)">${i(k)}</a>`).join('')}</div>` });
   add('contacts', 'Контакти VIHOME — телефони, Viber, Telegram, адреса', 'Контакти інтернет-магазину меблів VIHOME: 097 373-20-10, 073 373-20-10, 066 373-20-17, info@vihome.com.ua. м. Тячів, вул. Залізнична 2. Пн–Пт 10:00–18:00, Сб 10:00–15:00.', contactsBuilt, { prio: 0.6 });
 

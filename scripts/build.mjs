@@ -19,6 +19,17 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 cpSync(path.join(ROOT, 'src'), path.join(OUT, 'assets'), { recursive: true });
 writeFileSync(path.join(OUT, 'assets', 'img', 'logo.svg'), LOGO_SVG);
+// light CSS minification: comments and whitespace only (selectors and values untouched)
+{
+  const cssFile = path.join(OUT, 'assets', 'css', 'styles.css');
+  const css = readFileSync(cssFile, 'utf8')
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{};,>])\s*/g, '$1')
+    .replace(/;}/g, '}')
+    .trim();
+  writeFileSync(cssFile, css);
+}
 
 const V = Date.now().toString(36);
 const cardFn = new Function('return ' + CARD_SRC)();
@@ -117,7 +128,7 @@ function home() {
     </div>
     <div class="hero__visual">
       <div class="hero__frame">${frameMotif('', 2, true)}</div>
-      <img class="hero__img" src="${B}assets/${site.hero.img}" alt="${esc(site.hero.alt)}" width="1200" height="900" fetchpriority="high">
+      <img class="hero__img" src="${B}assets/${site.hero.img}" srcset="${B}assets/img/hero-720.webp 720w, ${B}assets/${site.hero.img} 1200w" sizes="(max-width: 900px) 100vw, 50vw" alt="${esc(site.hero.alt)}" width="1200" height="900" fetchpriority="high">
       ${heroP ? `<a class="hero__tag" href="${B}${heroP.slug}/"><small>Хіт продажу</small><strong>${esc(heroP.name)}</strong><span>від ${fmt(heroP.price)} грн</span></a>` : ''}
       <div class="hero__swatches" aria-hidden="true"><i style="background:#2f3d63"></i><i style="background:#9a8f80"></i><i style="background:#d9cbb6"></i><i style="background:#4b5a45"></i>&nbsp;Тканина на вибір</div>
     </div>
@@ -458,6 +469,8 @@ function productPage(p, isFabric = false) {
   const related = (prim ? catProducts(prim) : []).filter(x => x.id !== p.id).slice(0, 12);
   const isCustom = !isFabric && ['dyvany', 'lizhka', 'g82869109-stoly', 'mebli-dlia-kafe', 'g82869163-stulya-kresla'].some(c => p.cats.includes(c) || (prim && (prim.parent === c || prim.slug === c)));
   const price = p.price;
+  // upholstered items: fabric is part of the choice
+  const soft = isFabric || (p.opts || []).some(g => /тканин/i.test(g.title)) || /диван|ліжк|крісл|пуф|подушк|стільц|стілец|банкетк|матрац/i.test(p.name);
   const priceHtml = price
     ? `<span class="price">${hasOpts ? '<small>від</small> ' : ''}${fmt(price)} грн</span>${p.old ? `<s>${fmt(p.old)} грн</s>` : ''}${hasOpts ? `<p>Ціна вказана за обрану конфігурацію. <span data-price-note hidden><b style="color:var(--ink)">Ви змінили параметри — точну вартість підтвердить менеджер.</b></span></p>` : ''}`
     : `<span class="price price--ask" style="font-size:1.4rem">Ціна за запитом</span><p>Вартість залежить від обсягу та категорії — менеджер підкаже актуальну ціну.</p>`;
@@ -508,7 +521,7 @@ function productPage(p, isFabric = false) {
         <li>${i('shield')}<div><b>Гарантія 12 місяців</b><span>Обмін і повернення протягом 14 днів</span></div></li>
       </ul>
       <div class="consult">
-        <p><b style="color:var(--ink)">Потрібна порада щодо тканини чи розміру?</b><br>Надішлемо фото та відео тканин при різному освітленні й допоможемо з вибором.</p>
+        ${soft ? `<p><b style="color:var(--ink)">Потрібна порада щодо тканини чи розміру?</b><br>Надішлемо фото та відео тканин при різному освітленні й допоможемо з вибором.</p>` : `<p><b style="color:var(--ink)">Потрібна порада щодо моделі чи розміру?</b><br>Надішлемо додаткові фото й відео та допоможемо з вибором.</p>`}
         <div class="consult__btns"><a class="btn btn--viber btn--sm" href="${SITE.viber}">${i('viber')}Viber</a><a class="btn btn--tg btn--sm" href="${SITE.telegram}" target="_blank" rel="noopener">${i('telegram')}Telegram</a></div>
         <p style="font-size:.82rem">або телефонуйте: <a href="tel:${SITE.phones[0].tel}" style="font-weight:600;color:var(--ink)">${SITE.phones[0].label}</a></p>
       </div>
