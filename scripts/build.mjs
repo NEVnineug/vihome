@@ -606,9 +606,96 @@ for (const pg of infoPages({ B: B1, data, site })) {
   emit(pg.slug, page({ B: B1, ctx, current: pg.slug, canonical: pg.slug, title: pg.title, desc: pg.desc, body: pg.body, noindex: pg.noindex, jsonld: pg.jsonld || [] }), pg.prio || 0.5);
 }
 
-// 404
+// 404 — порожній інтер'єр: «0» у 404 — дзеркало на стіні, а на місці дивана лише пунктирний контур
 const DB = site.deployBase || '/';
-write('404.html', page({ B: DB, ctx: { ...ctx }, title: 'Сторінку не знайдено | VIHOME', desc: 'Сторінку не знайдено.', noindex: true, body: `<section class="section"><div class="container ta-c stack" style="justify-items:center;max-width:640px"><span class="eyebrow">Помилка 404</span><h1 class="h1">Такої сторінки немає</h1><p class="lead">Можливо, її перенесли. Перейдіть до каталогу або скористайтеся пошуком.</p><div class="flex" style="justify-content:center"><a class="btn btn--dark btn--lg" href="${DB}">На головну</a><button class="btn btn--outline btn--lg" type="button" data-search-open>Пошук</button></div></div></section>` }));
+const NF_CSS = `
+.vh404{position:relative;overflow:hidden;padding-block:clamp(40px,5vw,88px) clamp(56px,7vw,112px)}
+.vh404__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.vh404__text{display:grid;justify-items:start;gap:20px}
+.vh404 .lead{max-width:46ch}
+.vh404__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.vh404__label{font-size:var(--fs-xs);font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-500);margin-top:8px}
+.vh404 .chip{padding:10px 16px;font-size:.85rem}
+.vh404 .chip:hover{border-color:var(--ink)}
+.vh404__call{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:6px;padding-top:20px;border-top:1px solid var(--line);width:100%;font-size:var(--fs-sm);color:var(--ink-500)}
+.vh404__call a{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:1.05rem;color:var(--ink)}
+.vh404__call a svg{width:18px;height:18px;color:var(--sand-700)}
+.vh404__call a:hover{color:var(--sand-800)}
+.vh404__art{position:relative;width:100%;max-width:640px;justify-self:center}
+.vh404__art svg{display:block;width:100%;height:auto}
+.vh404__ghost{animation:vh404Ants 1.2s linear infinite}
+.vh404__shine{animation:vh404Shine 5s var(--ease) infinite}
+.vh404__glow{transform-box:fill-box;transform-origin:50% 0;animation:vh404Glow 4s ease-in-out infinite}
+.vh404__tag{transform-box:fill-box;transform-origin:50% 0;animation:vh404Swing 3.6s ease-in-out infinite}
+.vh404__sw{transform-box:fill-box;transform-origin:0 100%;animation:vh404Fan 6s var(--ease) infinite}
+g:nth-child(2)>.vh404__sw{animation-delay:.12s}g:nth-child(3)>.vh404__sw{animation-delay:.24s}g:nth-child(4)>.vh404__sw{animation-delay:.36s}
+.vh404__leaf{transform-box:fill-box;transform-origin:50% 100%;animation:vh404Leaf 5s ease-in-out infinite}
+@keyframes vh404Ants{to{stroke-dashoffset:-20}}
+@keyframes vh404Shine{0%,55%{transform:translateX(-90px)}85%,100%{transform:translateX(90px)}}
+@keyframes vh404Glow{0%,100%{opacity:.55}50%{opacity:.9}}
+@keyframes vh404Swing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes vh404Fan{0%,100%{transform:rotate(0)}40%,60%{transform:rotate(-14deg)}}
+@keyframes vh404Leaf{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+@media (max-width:960px){.vh404__grid{grid-template-columns:1fr}.vh404__art{order:-1;max-width:560px}}
+@media (max-width:560px){.vh404__cta .btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.vh404 *{animation:none!important}}
+`.replace(/\n/g, '');
+
+const NF_ART = `<svg viewBox="0 0 600 460" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="vh404Wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faf6f1"/><stop offset="1" stop-color="#f5ece2"/></linearGradient>
+<linearGradient id="vh404Glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f3"/><stop offset=".55" stop-color="#dfe4e8"/><stop offset="1" stop-color="#cfd5db"/></linearGradient>
+<linearGradient id="vh404Light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd9c4" stop-opacity=".9"/><stop offset="1" stop-color="#ecd9c4" stop-opacity="0"/></linearGradient>
+<clipPath id="vh404Mirror"><ellipse cx="300" cy="190" rx="44" ry="60"/></clipPath>
+</defs>
+<path d="M24 372V112L576 24V372Z" fill="url(#vh404Wall)"/><path d="M24 372H576V440H24Z" fill="#fbf9f6"/>
+<path d="M24 440V112L576 24v118M576 352v88H24" fill="none" stroke="#dab28c" stroke-width="2.5"/>
+<path d="M24 372H576" stroke="#d6cec3" stroke-width="1.5"/>
+<g stroke="#e7e1d9" stroke-width="1.2"><path d="M70 440l40-68M170 440l20-68M300 440v-68M430 440l-20-68M530 440l-40-68"/></g>
+<!-- floor lamp -->
+<path class="vh404__glow" d="M82 180 L52 340 H150 L108 180Z" fill="url(#vh404Light)"/>
+<path d="M42 372h40M62 372V150c0-22 14-32 34-30" fill="none" stroke="#2b3138" stroke-width="3" stroke-linecap="round"/>
+<path d="M82 160h30l8 20h-46Z" fill="#2b3138"/>
+<!-- 404 on the wall: zero is a mirror -->
+<g font-family="Montserrat,system-ui,sans-serif" font-weight="300" font-size="156" fill="#2b3138" text-anchor="middle"><text x="182" y="246">4</text><text x="418" y="246">4</text></g>
+<circle cx="300" cy="104" r="3.5" fill="#b38559"/>
+<path d="M300 104 L276 136M300 104 L324 136" stroke="#b38559" stroke-width="1.6"/>
+<ellipse cx="300" cy="190" rx="52" ry="68" fill="#dab28c"/>
+<ellipse cx="300" cy="190" rx="44" ry="60" fill="url(#vh404Glass)"/>
+<g clip-path="url(#vh404Mirror)"><path d="M248 230 L300 150 H330 L278 250Z" fill="#fff" opacity=".18"/><g class="vh404__shine"><path d="M282 120 L300 120 L262 270 L244 270Z" fill="#fff" opacity=".65"/></g><path d="M256 228h88v40h-88Z" fill="#f5ece2" opacity=".5"/></g>
+<!-- ghost sofa -->
+<g class="vh404__ghost" fill="none" stroke="#b38559" stroke-width="2" stroke-dasharray="8 12" stroke-linecap="round">
+<path d="M176 336v-46a14 14 0 0 1 14-14h220a14 14 0 0 1 14 14v46"/>
+<path d="M160 366v-54a16 16 0 0 1 32 0v54M408 366v-54a16 16 0 0 1 32 0v54M192 330h216M160 366h280"/>
+</g>
+<path d="M160 398H440M160 390v16M440 390v16" stroke="#b38559" stroke-width="1.4"/>
+<rect x="268" y="388" width="64" height="20" rx="3" fill="#fbf9f6"/>
+<text x="300" y="403" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-weight="600" font-size="12" fill="#8a6238">? см</text>
+<g class="vh404__tag"><path d="M432 352 L462 384" stroke="#b38559" stroke-width="1.2"/><g transform="translate(446 382) rotate(6)"><rect width="114" height="42" rx="4" fill="#fff" stroke="#d6cec3"/><circle cx="12" cy="21" r="3" fill="#d6cec3"/><text x="22" y="18" font-family="Montserrat,system-ui,sans-serif" font-weight="700" font-size="10.5" letter-spacing=".1em" fill="#8a6238">МОДЕЛЬ 404</text><text x="22" y="33" font-family="Montserrat,system-ui,sans-serif" font-size="10.5" fill="#4a525c">не знайдено</text></g></g>
+<!-- plant -->
+<g transform="translate(528 372) scale(.82)"><g class="vh404__leaf" fill="#7d8b6a"><path d="M0-40c-20-18-30-50-14-78 6 30 18 46 14 78Z"/><path d="M2-40c10-28 36-46 62-40-24 12-38 26-62 40Z" fill="#94a07f"/><path d="M-2-40c-14-20-42-28-60-16 24 2 40 8 60 16Z" fill="#94a07f"/><path d="M0-40c6-30 2-58-10-84 22 22 26 52 10 84Z" fill="#6b7a5a"/></g><path d="M-22-42h44l-6 42h-32Z" fill="#dab28c"/><path d="M-22-42h44v6h-44Z" fill="#cfa47a"/></g>
+<!-- fabric swatches -->
+<g transform="translate(92 430) rotate(-20)"><g transform="rotate(0 0 0)"><rect class="vh404__sw" x="0" y="-44" width="28" height="44" rx="3" fill="#ecd9c4" stroke="#fff" stroke-width="1.5"/></g><g transform="rotate(14 0 0)"><rect class="vh404__sw" x="0" y="-44" width="28" height="44" rx="3" fill="#9a8a76" stroke="#fff" stroke-width="1.5"/></g><g transform="rotate(28 0 0)"><rect class="vh404__sw" x="0" y="-44" width="28" height="44" rx="3" fill="#4f5d4a" stroke="#fff" stroke-width="1.5"/></g><g transform="rotate(42 0 0)"><rect class="vh404__sw" x="0" y="-44" width="28" height="44" rx="3" fill="#2f3b5c" stroke="#fff" stroke-width="1.5"/></g></g>
+</svg>`;
+
+const NF_LINKS = [
+  ['dyvany/', 'Дивани'], ['lizhka/', 'Ліжка'], ['g82869109-stoly/', 'Столи'], ['g82869163-stulya-kresla/', 'Стільці'],
+  ['indyvidualni-zamovlennia/', 'На замовлення'], ['mebli-v-naiavnosti/', 'В наявності'], ['rozprodazh/', 'Розпродаж'], ['contacts/', 'Контакти'],
+];
+
+write('404.html', page({ B: DB, ctx: { ...ctx }, title: 'Сторінку не знайдено | VIHOME', desc: 'Сторінку не знайдено.', noindex: true, body: `<style>${NF_CSS}</style>
+<section class="vh404" aria-labelledby="vh404-t"><div class="container vh404__grid">
+  <div class="vh404__text">
+    <span class="eyebrow">Помилка 404</span>
+    <h1 class="h1" id="vh404-t">Місце є, а сторінки — <em class="mark">немає</em></h1>
+    <p class="lead">Ми підготували простір, але за цією адресою нічого не знайшлося: можливо, сторінку перенесли або в посиланні помилка. Оберіть модель у каталозі — або виготовимо меблі під ваш розмір.</p>
+    <div class="vh404__cta"><a class="btn btn--dark btn--lg" href="${DB}">На головну ${i('arrow', 'i-arrow')}</a><button class="btn btn--outline btn--lg" type="button" data-search-open>${i('search')}Пошук по каталогу</button></div>
+    <p class="vh404__label">Популярні розділи</p>
+    <nav class="chips" aria-label="Популярні розділи">${NF_LINKS.map(([h, t]) => `<a class="chip" href="${DB}${h}">${t}</a>`).join('')}</nav>
+    <div class="vh404__call"><span>Підкажемо з вибором:</span><a href="tel:${SITE.phones[0].tel}">${i('phone')}${SITE.phones[0].label}</a><span>${SITE.hours[0][0]} ${SITE.hours[0][1]}, ${SITE.hours[1][0]} ${SITE.hours[1][1]}</span></div>
+  </div>
+  <div class="vh404__art">${NF_ART}</div>
+</div></section>` }));
 
 // search index, sitemap, robots
 writeFileSync(path.join(OUT, 'assets', 'search.json'), JSON.stringify([...products, ...fabrics].map(p => ({ n: p.name, u: p.slug, i: 'assets/' + p.img, p: p.price, c: (catBy[p.primary] || {}).name || '' }))));
